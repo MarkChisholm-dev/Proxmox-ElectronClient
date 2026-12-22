@@ -81,7 +81,7 @@ The resulting `.flatpak` bundle is written under `dist/`. Install it for the
 current user with:
 
 ```bash
-flatpak install --user --bundle ./dist/*.flatpak
+flatpak install --user --bundle --no-deps ./dist/*.flatpak
 ```
 
 The Flatpak has network access so it can connect to the Proxmox server. Its
@@ -96,5 +96,5 @@ Open the repository's [Releases](https://github.com/MarkChisholm-dev/Proxmox-Ele
 page, download the `.flatpak` file, and install it with:
 
 ```bash
-flatpak install --user --bundle ./Proxmox-ElectronClient.flatpak
+flatpak install --user --bundle --no-deps ./Proxmox-ElectronClient.flatpak
 ```
