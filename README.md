@@ -30,9 +30,9 @@ if your server has a trusted certificate.
 The app looks for configuration in this order:
 
 1. The path in the `PROXMOX_CONFIG` environment variable, if set
-2. `proxmox.ini` in the current working directory
-3. `proxmox.ini` beside the packaged app
-4. `proxmox.ini` in Electron's user-data directory
+2. `proxmox.ini` in Electron's user-data directory
+3. `proxmox.ini` in the current working directory
+4. `proxmox.ini` beside the packaged app
 
 The window/taskbar icon uses the local Proxmox-branded asset at
 `assets/proxmox-logo.png`.
@@ -76,3 +76,13 @@ The Flatpak has network access so it can connect to the Proxmox server. Its
 editable configuration belongs in the Flatpak user-data directory; the app
 also continues to read `proxmox.ini` from the project directory during local
 development.
+
+## Download the Flatpak
+
+GitHub Actions builds a Flatpak and attaches it to each tagged GitHub Release.
+Open the repository's [Releases](https://github.com/MarkChisholm-dev/Proxmox-ElectronClient/releases)
+page, download the `.flatpak` file, and install it with:
+
+```bash
+flatpak install --user ./Proxmox-ElectronClient.flatpak
+```

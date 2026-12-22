@@ -16,6 +16,8 @@ module.exports = {
           productName: "Proxmox Electron Client",
           genericName: "Proxmox management client",
           description: "A desktop client for managing a Proxmox VE server.",
+          runtimeVersion: "24.08",
+          baseVersion: "stable",
           categories: ["Network", "System", "Utility"],
           icon: path.resolve(__dirname, "assets/proxmox-logo.png"),
           finishArgs: [
