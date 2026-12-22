@@ -50,6 +50,15 @@ On Fedora, install the Flatpak build tools first:
 ```bash
 sudo dnf install flatpak flatpak-builder elfutils
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+Install the runtime and Electron BaseApp used by the bundle:
+
+```bash
+flatpak install --user flathub \
+  org.freedesktop.Platform//24.08 \
+  org.freedesktop.Sdk//24.08 \
+  org.electronjs.Electron2.BaseApp//24.08
+```
 ```
 
 On Debian or Ubuntu, use `sudo apt install flatpak flatpak-builder elfutils`
@@ -72,7 +81,7 @@ The resulting `.flatpak` bundle is written under `dist/`. Install it for the
 current user with:
 
 ```bash
-flatpak install --user ./dist/*.flatpak
+flatpak install --user --bundle ./dist/*.flatpak
 ```
 
 The Flatpak has network access so it can connect to the Proxmox server. Its
@@ -87,5 +96,5 @@ Open the repository's [Releases](https://github.com/MarkChisholm-dev/Proxmox-Ele
 page, download the `.flatpak` file, and install it with:
 
 ```bash
-flatpak install --user ./Proxmox-ElectronClient.flatpak
+flatpak install --user --bundle ./Proxmox-ElectronClient.flatpak
 ```
