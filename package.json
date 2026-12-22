@@ -38,7 +38,7 @@
       "runtimeVersion": "24.08",
       "sdk": "org.freedesktop.Sdk",
       "base": "org.electronjs.Electron2.BaseApp",
-      "baseVersion": "stable",
+      "baseVersion": "24.08",
       "branch": "stable",
       "useWaylandFlags": true,
       "finishArgs": [
