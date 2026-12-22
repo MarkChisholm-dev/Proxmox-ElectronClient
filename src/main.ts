@@ -43,9 +43,11 @@ function parseIni(contents: string): Record<string, string> {
 function findConfigFile(): string | undefined {
   const candidates = [
     process.env.PROXMOX_CONFIG,
+    // Flatpak maps Electron's userData directory to a writable per-app path.
+    // Check it before bundled files so installed users can edit their config.
+    path.join(app.getPath("userData"), "proxmox.ini"),
     path.join(process.cwd(), "proxmox.ini"),
     path.join(app.getAppPath(), "proxmox.ini"),
-    path.join(app.getPath("userData"), "proxmox.ini"),
   ].filter((candidate): candidate is string => Boolean(candidate));
 
   return candidates.find((candidate) => fs.existsSync(candidate));

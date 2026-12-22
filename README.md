@@ -42,3 +42,33 @@ The window/taskbar icon uses the local Proxmox-branded asset at
 ```bash
 npm run build
 ```
+
+## Build a Flatpak
+
+Install the Flatpak build tools first:
+
+```bash
+sudo apt install flatpak flatpak-builder elfutils
+```
+
+Then build the Linux package:
+
+```bash
+npm install
+npm run make:flatpak
+```
+
+The resulting `.flatpak` bundle is written under `out/make/`. Install it for
+the current user with:
+
+```bash
+flatpak install --user ./out/make/flatpak/x86_64/*.flatpak
+```
+
+Forge places the x64 artifact under `out/make/flatpak/x86_64/` on an x64
+machine. Adjust the architecture directory for other Linux targets.
+
+The Flatpak has network access so it can connect to the Proxmox server. Its
+editable configuration belongs in the Flatpak user-data directory; the app
+also continues to read `proxmox.ini` from the project directory during local
+development.

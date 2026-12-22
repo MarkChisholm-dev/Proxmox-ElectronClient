@@ -6,11 +6,18 @@
   "scripts": {
     "build": "tsc",
     "start": "npm run build && electron .",
-    "dev": "npm run build && electron ."
+    "dev": "npm run build && electron .",
+    "package": "npm run build && electron-forge package",
+    "make:flatpak": "npm run build && electron-forge make --platform=linux --targets=@electron-forge/maker-flatpak"
   },
   "devDependencies": {
+    "@electron-forge/cli": "^8.1.2",
+    "@electron-forge/maker-flatpak": "^8.1.2",
     "@types/node": "latest",
     "electron": "latest",
     "typescript": "latest"
+  },
+  "config": {
+    "forge": "forge.config.js"
   }
 }
