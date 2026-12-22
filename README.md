@@ -3,7 +3,7 @@ An electron client wrapper for the Proxmox Virtual Environment
 
 An Electron desktop shell that opens the Proxmox VE web interface at:
 
-![Proxmox Electron client screenshot](./assets/proxmox-desktop-screenshot.png)
+![Proxmox Electron client screenshot](./Screenshot_20261222_165608.png)
 
 The default address is configured in [proxmox.ini](./proxmox.ini):
 
