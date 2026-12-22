@@ -7,17 +7,44 @@
     "build": "tsc",
     "start": "npm run build && electron .",
     "dev": "npm run build && electron .",
-    "package": "npm run build && electron-forge package",
-    "make:flatpak": "npm run build && electron-forge make --platform=linux --targets=@electron-forge/maker-flatpak"
+    "package": "npm run build && electron-builder --dir",
+    "make:flatpak": "npm run build && electron-builder --linux flatpak"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^8.1.2",
-    "@electron-forge/maker-flatpak": "^8.1.2",
     "@types/node": "latest",
     "electron": "latest",
+    "electron-builder": "^26.18.0",
     "typescript": "latest"
   },
-  "config": {
-    "forge": "forge.config.js"
+  "build": {
+    "appId": "io.github.MarkChisholm_dev.ProxmoxElectron",
+    "productName": "Proxmox Electron Client",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "proxmox.ini",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["flatpak"],
+      "category": "Network",
+      "icon": "assets/proxmox-logo.png"
+    },
+    "flatpak": {
+      "runtime": "org.freedesktop.Platform",
+      "runtimeVersion": "24.08",
+      "sdk": "org.freedesktop.Sdk",
+      "base": "org.electronjs.Electron2.BaseApp",
+      "baseVersion": "stable",
+      "branch": "stable",
+      "useWaylandFlags": true,
+      "finishArgs": [
+        "--socket=x11",
+        "--socket=wayland",
+        "--share=ipc",
+        "--share=network",
+        "--device=dri"
+      ]
+    }
   }
 }

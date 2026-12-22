@@ -37,4 +37,4 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" out/make/flatpak/x86_64/*.flatpak --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/*.flatpak --generate-notes
