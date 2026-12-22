@@ -62,6 +62,9 @@ npm install
 npm run make:flatpak
 ```
 
+Let the build finish; it may take a few minutes while Electron and the
+Flatpak runtime are downloaded. Do not interrupt it with `Ctrl+C`.
+
 The resulting `.flatpak` bundle is written under `dist/`. Install it for the
 current user with:
 

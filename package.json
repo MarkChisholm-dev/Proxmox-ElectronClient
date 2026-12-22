@@ -2,7 +2,9 @@
   "name": "proxmox-desktop",
   "version": "1.0.0",
   "description": "A desktop shell for managing a Proxmox VE server.",
+  "author": "Mark Chisholm-dev",
   "main": "dist/main.js",
+  "desktopName": "io.github.MarkChisholm_dev.ProxmoxElectron.desktop",
   "scripts": {
     "build": "tsc",
     "start": "npm run build && electron .",
@@ -28,7 +30,8 @@
     "linux": {
       "target": ["flatpak"],
       "category": "Network",
-      "icon": "assets/proxmox-logo.png"
+      "icon": "assets/proxmox-logo.png",
+      "syncDesktopName": true
     },
     "flatpak": {
       "runtime": "org.freedesktop.Platform",
