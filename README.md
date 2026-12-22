@@ -1,2 +1,42 @@
 # Proxmox-ElectronClient
 An electron client wrapper for the Proxmox Virtual Environment
+
+An Electron desktop shell that opens the Proxmox VE web interface at:
+
+The default address is configured in [proxmox.ini](./proxmox.ini):
+
+```ini
+[proxmox]
+url=https://192.168.1.200:8006/#v1:0:=qemu%2F100:4:31::::8::
+allow_insecure_certificate=true
+```
+
+Edit the `url` value and restart the app. The URL can include a Proxmox hash
+route such as a selected VM or node.
+
+## Run
+
+```bash
+npm install
+npm start
+```
+
+The app accepts the self-signed certificate commonly used by Proxmox, but only
+for the hostname in the configured URL. Set `allow_insecure_certificate=false`
+if your server has a trusted certificate.
+
+The app looks for configuration in this order:
+
+1. The path in the `PROXMOX_CONFIG` environment variable, if set
+2. `proxmox.ini` in the current working directory
+3. `proxmox.ini` beside the packaged app
+4. `proxmox.ini` in Electron's user-data directory
+
+The window/taskbar icon uses the local Proxmox-branded asset at
+`assets/proxmox-logo.png`.
+
+## Build
+
+```bash
+npm run build
+```

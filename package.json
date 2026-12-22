@@ -1,0 +1,16 @@
+{
+  "name": "proxmox-desktop",
+  "version": "1.0.0",
+  "description": "A desktop shell for managing a Proxmox VE server.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron ."
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "electron": "latest",
+    "typescript": "latest"
+  }
+}
