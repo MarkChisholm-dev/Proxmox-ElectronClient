@@ -45,11 +45,15 @@ npm run build
 
 ## Build a Flatpak
 
-Install the Flatpak build tools first:
+On Fedora, install the Flatpak build tools first:
 
 ```bash
-sudo apt install flatpak flatpak-builder elfutils
+sudo dnf install flatpak flatpak-builder elfutils
+flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
+
+On Debian or Ubuntu, use `sudo apt install flatpak flatpak-builder elfutils`
+instead.
 
 Then build the Linux package:
 
