@@ -30,7 +30,7 @@
     "linux": {
       "target": ["flatpak"],
       "category": "Network",
-      "icon": "assets/proxmox-logo.png",
+      "icon": "assets/icons",
       "syncDesktopName": true
     },
     "flatpak": {

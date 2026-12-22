@@ -34,8 +34,8 @@ The app looks for configuration in this order:
 3. `proxmox.ini` in the current working directory
 4. `proxmox.ini` beside the packaged app
 
-The window/taskbar icon uses the local Proxmox-branded asset at
-`assets/proxmox-logo.png`.
+The window/taskbar icon uses the local Proxmox-branded icon set in
+`assets/icons/`.
 
 ## Build
 
